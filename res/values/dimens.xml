@@ -29,6 +29,7 @@
     <dimen name="bottom_sheet_actions_width">296dp</dimen>
     <dimen name="bottom_sheet_actions_spacing">12dp</dimen>
     <item name="bottom_sheet_button_selection_scaled" format="float" type="dimen">1.1</item>
+    <item name="bottom_sheet_button_selection_pressed" format="float" type="dimen">1.025</item>
     <dimen name="bottom_sheet_button_width">232dp</dimen>
     <dimen name="bottom_sheet_button_padding_horizontal">20dp</dimen>
     <dimen name="bottom_sheet_button_padding_vertical">16dp</dimen>

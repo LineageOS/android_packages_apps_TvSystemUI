@@ -33,6 +33,7 @@
         <item name="android:windowIsFloating">true</item>
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:backgroundDimAmount">0.6</item>
+        <item name="android:windowCloseOnTouchOutside">true</item>
     </style>
 
     <style name="BottomSheet" parent="Theme.Leanback">
@@ -41,6 +42,8 @@
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:backgroundDimAmount">0.2</item>
+        <item name="android:windowCloseOnTouchOutside">true</item>
+
     </style>
 
     <style name="BottomSheet.TitleText">
@@ -170,35 +173,33 @@
 
     <style name="SliceSwitchStyle" parent="Theme.Material3.Dark.NoActionBar">
         <item name="android:layout_marginStart">@dimen/media_dialog_item_padding</item>
-        <item name="thumbTint">@color/thumb_tint_selector</item>
-        <item name="trackTint">@color/track_tint_selector</item>
-        <item name="trackDecorationTint">@color/track_decoration_tint_selector</item>
         <item name="android:scaleX">0.78</item>
         <item name="android:scaleY">0.78</item>
         <item name="android:duplicateParentState">true</item>
         <item name="android:background">@null</item>
         <item name="android:focusable">false</item>
         <item name="android:clickable">false</item>
+        <item name="android:focusableInTouchMode">false</item>
     </style>
 
     <style name="SliceCheckboxStyle" parent="Widget.AppCompat.CompoundButton.CheckBox">
         <item name="android:layout_marginStart">@dimen/media_dialog_item_padding</item>
-        <item name="android:buttonTint">@color/control_tint_selector</item>
         <item name="android:button">@drawable/checkbox_drawable</item>
         <item name="android:duplicateParentState">true</item>
         <item name="android:background">@null</item>
         <item name="android:focusable">false</item>
         <item name="android:clickable">false</item>
+        <item name="android:focusableInTouchMode">false</item>
     </style>
 
     <style name="SliceRadioButtonStyle" parent="Widget.AppCompat.CompoundButton.RadioButton">
         <item name="android:layout_marginStart">@dimen/media_dialog_item_padding</item>
-        <item name="android:buttonTint">@color/control_tint_selector</item>
         <item name="android:duplicateParentState">true</item>
         <item name="android:background">@null</item>
         <item name="android:layout_gravity">center</item>
         <item name="android:focusable">false</item>
         <item name="android:clickable">false</item>
+        <item name="android:focusableInTouchMode">false</item>
     </style>
 
     <style name="CheckboxWidgetStyle" parent="ControlWidgetStyle">

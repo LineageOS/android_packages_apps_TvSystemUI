@@ -17,6 +17,9 @@
 
 <resources xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_functions_display_description" msgid="3516113182855077818">"Giao diện người dùng hệ thống"</string>
+    <string name="available_audio_output_devices" msgid="4151635404312453407">"Thiết bị đầu ra âm thanh hiện có"</string>
+    <string name="current_audio_output_device" msgid="9068711071371971476">"Thiết bị đầu ra âm thanh hiện tại"</string>
     <string name="notification_vpn_connected" msgid="3759650739592615548">"VPN đã kết nối"</string>
     <string name="notification_vpn_disconnected" msgid="4645099900080931794">"VPN đã bị ngắt kết nối"</string>
     <string name="notification_disclosure_vpn_text" msgid="5776051625744545968">"Thông qua <xliff:g id="VPN_APP">%1$s</xliff:g>"</string>

@@ -44,7 +44,6 @@ android_library {
     resource_dirs: [],
     use_resource_processor: true,
     static_libs: [
-        "SystemUI-application",
         "SystemUI-core",
         "SystemUIPluginLib",
         "SystemUISharedLib",
@@ -53,7 +52,9 @@ android_library {
         "TwoPanelSettingsLib",
         // AppFunctions
         "androidx.appfunctions_appfunctions",
-        "androidx.appfunctions_appfunctions-service",
+        "com.android.systemui.auth.biometrics.fingerprint.udfps.stubs_dagger",
+        "com.android.systemui.bundle.core_dagger",
+        "com.android.systemui.bundle.legacy_dagger",
     ],
     javacflags: ["-Adagger.fastInit=enabled"],
     platform_apis: true,
@@ -65,9 +66,7 @@ android_library {
         "androidx.appfunctions_appfunctions-compiler-plugin",
     ],
     enable_ksp: true,
-    annotation_processor_flags: [
-        "appfunctions\\\\:aggregateAppFunctions=true",
-    ],
+    libs: ["com.android.extensions.appfunctions.stubs.system"],
     optional_uses_libs: ["com.android.extensions.appfunctions"],
 }
 

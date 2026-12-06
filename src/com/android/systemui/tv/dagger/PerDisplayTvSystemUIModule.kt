@@ -16,7 +16,9 @@
 
 package com.android.systemui.tv.dagger
 
+import com.android.systemui.decor.dagger.SystemDecorationsSubcomponent
 import dagger.Module
 
 /** Module providing TV specific dependencies that should be per-display. */
-@Module interface PerDisplayTvSystemUIModule
+@Module(subcomponents = [SystemDecorationsSubcomponent::class])
+interface PerDisplayTvSystemUIModule

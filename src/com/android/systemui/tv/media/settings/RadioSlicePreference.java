@@ -17,8 +17,11 @@
 package com.android.systemui.tv.media.settings;
 
 import android.content.Context;
+import android.content.res.ColorStateList;
 import android.util.AttributeSet;
+import android.view.MotionEvent;
 import android.view.View;
+import android.widget.RadioButton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -35,9 +38,15 @@ import com.android.tv.twopanelsettings.slices.compat.core.SliceActionImpl;
 public class RadioSlicePreference extends SliceRadioPreference implements TooltipPreference {
     private ControlWidget.TooltipConfig mTooltipConfig = new ControlWidget.TooltipConfig();
 
+    private final ColorStateList mColorStateList;
+    private final ColorStateList mColorStateListHovered;
+
     public RadioSlicePreference(Context context, SliceActionImpl action) {
         super(context,  action);
         setLayoutResource(R.layout.radio_slice_pref);
+
+        mColorStateList = context.getColorStateList(R.color.control_tint_selector_regular);
+        mColorStateListHovered = context.getColorStateList(R.color.control_tint_selector_hovered);
     }
 
     @Override
@@ -47,6 +56,17 @@ public class RadioSlicePreference extends SliceRadioPreference implements Toolti
         RadioControlWidget widget = (RadioControlWidget) holder.itemView;
         widget.setEnabled(this.isEnabled());
         widget.setTooltipConfig(mTooltipConfig);
+        RadioButton radioButton = widget.findViewById(android.R.id.checkbox);
+        radioButton.setButtonTintList(mColorStateList);
+        widget.setOnHoverListener(
+                (v, event) -> {
+                    if (event.getAction() == MotionEvent.ACTION_HOVER_ENTER) {
+                        radioButton.setButtonTintList(mColorStateListHovered);
+                    } else if (event.getAction() == MotionEvent.ACTION_HOVER_EXIT) {
+                        radioButton.setButtonTintList(mColorStateList);
+                    }
+                    return false;
+                });
     }
 
     /** Set tool tip related attributes. */

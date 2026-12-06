@@ -17,7 +17,9 @@
 package com.android.systemui.tv.media.settings;
 
 import android.content.Context;
+import android.content.res.ColorStateList;
 import android.util.AttributeSet;
+import android.view.MotionEvent;
 import android.view.View;
 
 import androidx.annotation.NonNull;
@@ -28,12 +30,21 @@ import com.android.systemui.tv.res.R;
 import com.android.tv.twopanelsettings.slices.SliceSwitchPreference;
 import com.android.tv.twopanelsettings.slices.compat.core.SliceActionImpl;
 
+import com.google.android.material.materialswitch.MaterialSwitch;
+
 /**
  * Slice preference for one panel settings which shows a switch/toggle in addition to the
  * capabilities of the {@link BasicSlicePreference}.
  */
 public class SwitchSlicePreference extends SliceSwitchPreference implements TooltipPreference {
     private ControlWidget.TooltipConfig mTooltipConfig = new ControlWidget.TooltipConfig();
+
+    private final ColorStateList mThumbColorStateList;
+    private final ColorStateList mThumbColorStateListHovered;
+    private final ColorStateList mTrackColorStateList;
+    private final ColorStateList mTrackColorStateListHovered;
+    private final ColorStateList mTrackDecoColorStateList;
+    private final ColorStateList mTrackDecoColorStateListHovered;
 
     public SwitchSlicePreference(Context context, SliceActionImpl action) {
         this(context, null, action);
@@ -43,6 +54,23 @@ public class SwitchSlicePreference extends SliceSwitchPreference implements Tool
             SliceActionImpl action) {
         super(context, attrs, action);
         setLayoutResource(R.layout.switch_slice_pref);
+
+        mThumbColorStateList = context.getColorStateList(R.color.thumb_tint_selector);
+        mThumbColorStateListHovered =
+                context.getColorStateList(R.color.thumb_tint_selector_hovered);
+        mTrackColorStateList =
+                context.getColorStateList(
+                        com.android.tv.twopanelsettings.R.color.track_tint_selector);
+        mTrackColorStateListHovered =
+                context.getColorStateList(
+                        com.android.tv.twopanelsettings.R.color.track_tint_selector_focused);
+        mTrackDecoColorStateList =
+                context.getColorStateList(
+                        com.android.tv.twopanelsettings.R.color.track_decoration_tint_selector);
+        mTrackDecoColorStateListHovered =
+                context.getColorStateList(
+                        com.android.tv.twopanelsettings.R.color
+                                .track_decoration_tint_selector_focused);
     }
 
     @Override
@@ -51,6 +79,23 @@ public class SwitchSlicePreference extends SliceSwitchPreference implements Tool
         SwitchControlWidget widget = (SwitchControlWidget) holder.itemView;
         widget.setEnabled(this.isEnabled());
         widget.setTooltipConfig(mTooltipConfig);
+        MaterialSwitch switchView = widget.findViewById(android.R.id.switch_widget);
+        switchView.setTrackTintList(mTrackColorStateList);
+        switchView.setThumbTintList(mThumbColorStateList);
+        switchView.setTrackDecorationTintList(mTrackDecoColorStateList);
+        widget.setOnHoverListener(
+                (v, event) -> {
+                    if (event.getAction() == MotionEvent.ACTION_HOVER_ENTER) {
+                        switchView.setTrackTintList(mTrackColorStateListHovered);
+                        switchView.setThumbTintList(mThumbColorStateListHovered);
+                        switchView.setTrackDecorationTintList(mTrackDecoColorStateListHovered);
+                    } else if (event.getAction() == MotionEvent.ACTION_HOVER_EXIT) {
+                        switchView.setTrackTintList(mTrackColorStateList);
+                        switchView.setThumbTintList(mThumbColorStateList);
+                        switchView.setTrackDecorationTintList(mTrackDecoColorStateList);
+                    }
+                    return false;
+                });
     }
 
     /** Set tool tip related attributes. */

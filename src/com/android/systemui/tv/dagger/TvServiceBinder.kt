@@ -18,6 +18,8 @@ package com.android.systemui.tv.dagger
 import android.app.Service
 import com.android.systemui.SystemUIService
 import com.android.systemui.dump.SystemUIAuxiliaryDumpService
+import com.android.systemui.selectiontoolbar.app.service.SysUiSelectionToolbarRenderService
+import com.android.systemui.selectiontoolbar.app.service.SysUiSelectionToolbarRenderService2
 import com.android.systemui.wallpapers.ImageWallpaper
 import dagger.Binds
 import dagger.Module
@@ -41,4 +43,18 @@ abstract class TvServiceBinder {
     @IntoMap
     @ClassKey(ImageWallpaper::class)
     abstract fun bindImageWallpaper(service: ImageWallpaper): Service
+
+    @Binds
+    @IntoMap
+    @ClassKey(SysUiSelectionToolbarRenderService::class)
+    abstract fun bindSysUiSelectionToolbarRenderService(
+        service: SysUiSelectionToolbarRenderService
+    ): Service
+
+    @Binds
+    @IntoMap
+    @ClassKey(SysUiSelectionToolbarRenderService2::class)
+    abstract fun bindSysUiSelectionToolbarRenderService2(
+        service: SysUiSelectionToolbarRenderService2
+    ): Service
 }

@@ -21,8 +21,10 @@ import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.os.CountDownTimer;
 import android.util.AttributeSet;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.KeyEvent;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
@@ -36,15 +38,15 @@ import com.android.systemui.tv.res.R;
 
 import java.util.Objects;
 
-/**
- * Base control widget that has default tooltip functionality.
- **/
+/** Base control widget that has default tooltip functionality. */
 public class ControlWidget extends FrameLayout
-        implements View.OnFocusChangeListener, View.OnKeyListener {
+        implements View.OnFocusChangeListener, View.OnKeyListener, View.OnHoverListener {
     private static final String TAG = ControlWidget.class.getSimpleName();
     private static final boolean DEBUG = false;
 
     private static final int TOOLTIP_DELAY_MS = 2000;
+    // Lower delay for hover actions as users are less likely to hover on a single element for long.
+    private static final int TOOLTIP_DELAY_HOVER_MS = 500;
     private TooltipConfig mTooltipConfig;
     private View mTooltipView;
     private PopupWindow mTooltipWindow;
@@ -52,8 +54,9 @@ public class ControlWidget extends FrameLayout
     private OnKeyListener mExternalOnKeyListener;
     @Nullable
     private OnFocusChangeListener mExternalOnFocusChangeListener;
+    @Nullable private OnHoverListener mExternalOnHoverListener;
 
-    private final CountDownTimer mTooltipTimer;
+    private CountDownTimer mTooltipTimer;
 
     public ControlWidget(Context context) {
         this(context, /* attrs= */ null);
@@ -68,6 +71,7 @@ public class ControlWidget extends FrameLayout
         super(context, attrs, defStyleAttr);
         super.setOnFocusChangeListener(this);
         super.setOnKeyListener(this);
+        super.setOnHoverListener(this);
         this.mTooltipTimer = createTooltipTimer(TOOLTIP_DELAY_MS);
     }
 
@@ -88,6 +92,11 @@ public class ControlWidget extends FrameLayout
     @Override
     public void setOnFocusChangeListener(@Nullable OnFocusChangeListener onFocusChangeListener) {
         this.mExternalOnFocusChangeListener = onFocusChangeListener;
+    }
+
+    @Override
+    public void setOnHoverListener(@Nullable OnHoverListener onHoverListener) {
+        this.mExternalOnHoverListener = onHoverListener;
     }
 
     public void setTooltipConfig(TooltipConfig tooltipConfig) {
@@ -114,7 +123,8 @@ public class ControlWidget extends FrameLayout
     }
 
     private boolean shouldAbortShowingTooltip() {
-        return !isFocused() || mTooltipConfig == null || !mTooltipConfig.getShouldShowTooltip()
+        return mTooltipConfig == null
+                || !mTooltipConfig.getShouldShowTooltip()
                 || !isAttachedToWindow();
     }
 
@@ -246,33 +256,60 @@ public class ControlWidget extends FrameLayout
         if (mExternalOnFocusChangeListener != null) {
             mExternalOnFocusChangeListener.onFocusChange(v, hasFocus);
         }
+        if (hasFocus) {
+            maybeShowTooltip(/* hover= */ false);
+        } else {
+            maybeDismissTooltip();
+        }
+    }
+
+    @Override
+    public boolean onHover(View view, MotionEvent event) {
+        Log.d(TAG, "onHover, event=" + event.getAction());
+
+        if (mTooltipConfig != null && mTooltipConfig.getShouldShowTooltip()) {
+            if (event.getAction() == MotionEvent.ACTION_HOVER_ENTER) {
+                maybeShowTooltip(/* hover= */ true);
+            } else if (event.getAction() == MotionEvent.ACTION_HOVER_EXIT) {
+                maybeDismissTooltip();
+            }
+        }
+        if (mExternalOnHoverListener != null) {
+            return mExternalOnHoverListener.onHover(view, event);
+        }
+        return false;
+    }
+
+    private void maybeShowTooltip(boolean hover) {
         if (mTooltipConfig == null || !mTooltipConfig.getShouldShowTooltip()) {
             return;
         }
-        if (hasFocus) {
-            mTooltipTimer.start();
-        } else {
-            if (mTooltipWindow != null && mTooltipWindow.isShowing()) {
-                mTooltipWindow.dismiss();
+        if (mTooltipWindow == null || !mTooltipWindow.isShowing()) {
+            mTooltipTimer.cancel();
+            if (hover) {
+                mTooltipTimer = createTooltipTimer(TOOLTIP_DELAY_HOVER_MS);
             } else {
-                mTooltipTimer.cancel();
+                mTooltipTimer = createTooltipTimer(TOOLTIP_DELAY_MS);
             }
+            mTooltipTimer.start();
+        }
+    }
+
+    private void maybeDismissTooltip() {
+        if (mTooltipWindow != null && mTooltipWindow.isShowing()) {
+            mTooltipWindow.dismiss();
+        } else {
+            mTooltipTimer.cancel();
         }
     }
 
     @Override
     public boolean onKey(View v, int keyCode, KeyEvent event) {
         if (event.getAction() == KeyEvent.ACTION_DOWN) {
-            if (mTooltipWindow != null && mTooltipWindow.isShowing()) {
-                mTooltipWindow.dismiss();
-            } else {
-                mTooltipTimer.cancel();
-            }
-            if (mTooltipConfig != null
-                    && mTooltipConfig.getShouldShowTooltip()
-                    && isFocused()) {
-                // Start the timer in case user hover 3 seconds again.
-                mTooltipTimer.start();
+            maybeDismissTooltip();
+            if (isFocused()) {
+                // Start the timer in case user hovers 3 seconds again.
+                maybeShowTooltip(/* hover= */ false);
             }
         }
         if (mExternalOnKeyListener != null) {

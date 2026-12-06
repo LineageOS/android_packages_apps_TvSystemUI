@@ -25,9 +25,10 @@ android_app {
         "androidx.appcompat_appcompat",
         "flag-junit",
         "mockito-kotlin-nodeps",
-        "SystemUI-tests-base",
+        "SystemUI-tests-res",
         "TvSystemUI-core",
         "com.android.extensions.appfunctions.stubs",
+        "ScreenshotComposeUtilsLib",
     ],
     manifest: "AndroidManifest.xml",
     javacflags: [

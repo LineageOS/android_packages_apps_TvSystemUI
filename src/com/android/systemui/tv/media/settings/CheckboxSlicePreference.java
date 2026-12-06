@@ -17,8 +17,11 @@
 package com.android.systemui.tv.media.settings;
 
 import android.content.Context;
+import android.content.res.ColorStateList;
 import android.util.AttributeSet;
+import android.view.MotionEvent;
 import android.view.View;
+import android.widget.CheckBox;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -35,6 +38,9 @@ import com.android.tv.twopanelsettings.slices.compat.core.SliceActionImpl;
 public class CheckboxSlicePreference extends SliceCheckboxPreference implements TooltipPreference {
     private ControlWidget.TooltipConfig mTooltipConfig = new ControlWidget.TooltipConfig();
 
+    private final ColorStateList mColorStateList;
+    private final ColorStateList mColorStateListHovered;
+
     public CheckboxSlicePreference(Context context, SliceActionImpl action) {
         this(context, null, action);
     }
@@ -43,6 +49,8 @@ public class CheckboxSlicePreference extends SliceCheckboxPreference implements 
             SliceActionImpl action) {
         super(context, attrs, action);
         setLayoutResource(R.layout.checkbox_slice_pref);
+        mColorStateList = context.getColorStateList(R.color.control_tint_selector_regular);
+        mColorStateListHovered = context.getColorStateList(R.color.control_tint_selector_hovered);
     }
 
     @Override
@@ -52,6 +60,17 @@ public class CheckboxSlicePreference extends SliceCheckboxPreference implements 
         CheckboxControlWidget widget = (CheckboxControlWidget) holder.itemView;
         widget.setEnabled(this.isEnabled());
         widget.setTooltipConfig(mTooltipConfig);
+        CheckBox checkBox = widget.findViewById(android.R.id.checkbox);
+        checkBox.setButtonTintList(mColorStateList);
+        widget.setOnHoverListener(
+                (v, event) -> {
+                    if (event.getAction() == MotionEvent.ACTION_HOVER_ENTER) {
+                        checkBox.setButtonTintList(mColorStateListHovered);
+                    } else if (event.getAction() == MotionEvent.ACTION_HOVER_EXIT) {
+                        checkBox.setButtonTintList(mColorStateList);
+                    }
+                    return false;
+                });
     }
 
     /** Set tool tip related attributes. */

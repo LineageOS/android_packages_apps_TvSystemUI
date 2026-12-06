@@ -15,18 +15,18 @@
  */
 package com.android.systemui.tv.dagger
 
+import com.android.wm.shell.dagger.BaseWMComponent
 import com.android.wm.shell.dagger.TvWMShellModule
-import com.android.wm.shell.dagger.WMComponent
 import com.android.wm.shell.dagger.WMSingleton
 import dagger.Subcomponent
 
 /** Dagger Subcomponent for WindowManager. */
 @WMSingleton
 @Subcomponent(modules = [TvWMShellModule::class])
-interface TvWMComponent : WMComponent {
+interface TvWMComponent : BaseWMComponent {
     /** Builder for a SysUIComponent. */
     @Subcomponent.Builder
-    interface Builder : WMComponent.Builder {
+    interface Builder : BaseWMComponent.Builder {
         override fun build(): TvWMComponent
     }
 }

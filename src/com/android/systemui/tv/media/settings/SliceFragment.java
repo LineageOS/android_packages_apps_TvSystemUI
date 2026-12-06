@@ -691,9 +691,16 @@ public class SliceFragment extends SettingsPreferenceFragment implements Observe
         if (newTitleContainer != null) {
             newTitleContainer.setOutlineProvider(null);
         }
-        view.removeView(
-                view.findViewById(androidx.leanback.preference.R.id.decor_title_container));
-        view.addView(newTitleContainer, 0);
+        View decorTitleContainer =
+                view.findViewById(androidx.leanback.preference.R.id.decor_title_container);
+        if (decorTitleContainer != null && decorTitleContainer.getParent() instanceof ViewGroup) {
+            ViewGroup parent = (ViewGroup) decorTitleContainer.getParent();
+            parent.removeView(decorTitleContainer);
+            parent.addView(newTitleContainer, 0);
+            parent.setBackgroundResource(android.R.color.transparent);
+        } else {
+            view.addView(newTitleContainer, 0);
+        }
         view.setBackgroundResource(android.R.color.transparent);
 
         RecyclerView recyclerView = view.findViewById(androidx.leanback.preference.R.id.list);

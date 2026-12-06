@@ -16,6 +16,10 @@
   -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- Title and subtitle for AudioRecordingIndicator -->
+    <!-- AppFunctions description -->
+    <string name="app_functions_display_description">System UI</string>
+    <string name="available_audio_output_devices">Available Audio Output Devices</string>
+    <string name="current_audio_output_device">Current Audio Output Device</string>
 
     <string name="notification_vpn_connected">VPN is connected</string>
     <string name="notification_vpn_disconnected">VPN is disconnected</string>

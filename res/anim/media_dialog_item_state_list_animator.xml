@@ -22,12 +22,28 @@
             <objectAnimator
                 android:duration="200"
                 android:propertyName="scaleX"
-                android:valueTo="1.0"
+                android:valueTo="0.95"
                 android:valueType="floatType"/>
             <objectAnimator
                 android:duration="200"
                 android:propertyName="scaleY"
-                android:valueTo="1.0"
+                android:valueTo="0.95"
+                android:valueType="floatType"/>
+        </set>
+    </item>
+    <item android:state_hovered="true">
+        <set>
+            <objectAnimator
+                android:duration="200"
+                android:propertyName="scaleX"
+                android:valueFrom="1.0"
+                android:valueTo="@dimen/media_dialog_item_selection_scaled"
+                android:valueType="floatType"/>
+            <objectAnimator
+                android:duration="200"
+                android:propertyName="scaleY"
+                android:valueFrom="1.0"
+                android:valueTo="@dimen/media_dialog_item_selection_scaled"
                 android:valueType="floatType"/>
         </set>
     </item>

@@ -15,12 +15,12 @@
   ~ limitations under the License.
   -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:color="@color/preference_switch_thumb_on_focused_color"
+    <item android:color="@color/tp_preference_switch_thumb_on_focused_color"
         android:state_enabled="true"
         android:state_checked="true"/>
-    <item android:color="@color/preference_switch_thumb_off_focused_color"
-        android:state_enabled="true"/>
-    <item android:color="@color/preference_switch_thumb_on_focused_disabled_color"
+    <item android:color="@color/tp_preference_switch_thumb_off_focused_color"
+        android:state_enabled="true" />
+    <item android:color="@color/tp_preference_switch_thumb_on_focused_disabled_color"
         android:state_checked="true"/>
-    <item android:color="@color/preference_switch_thumb_off_focused_disabled_color"/>
+    <item android:color="@color/tp_preference_switch_thumb_off_focused_disabled_color" />
 </selector>

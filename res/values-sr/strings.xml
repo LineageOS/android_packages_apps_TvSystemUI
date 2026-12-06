@@ -17,6 +17,9 @@
 
 <resources xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_functions_display_description" msgid="3516113182855077818">"Кориснички интерфејс система"</string>
+    <string name="available_audio_output_devices" msgid="4151635404312453407">"Доступни излазни аудио уређаји"</string>
+    <string name="current_audio_output_device" msgid="9068711071371971476">"Тренутни излазни аудио уређај"</string>
     <string name="notification_vpn_connected" msgid="3759650739592615548">"VPN је повезан"</string>
     <string name="notification_vpn_disconnected" msgid="4645099900080931794">"Веза са VPN-ом је прекинута"</string>
     <string name="notification_disclosure_vpn_text" msgid="5776051625744545968">"преко: <xliff:g id="VPN_APP">%1$s</xliff:g>"</string>

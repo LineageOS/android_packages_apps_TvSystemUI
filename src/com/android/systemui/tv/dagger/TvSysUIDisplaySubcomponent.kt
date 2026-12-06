@@ -16,10 +16,11 @@
 
 package com.android.systemui.tv.dagger
 
+import com.android.systemui.bundle.core.PerDisplayPodModuleCore
+import com.android.systemui.display.dagger.DisplayId
+import com.android.systemui.display.dagger.PerDisplaySingleton
 import com.android.systemui.display.dagger.PerDisplaySystemUIModule
 import com.android.systemui.display.dagger.SystemUIDisplaySubcomponent
-import com.android.systemui.display.dagger.SystemUIDisplaySubcomponent.DisplayId
-import com.android.systemui.display.dagger.SystemUIDisplaySubcomponent.PerDisplaySingleton
 import dagger.BindsInstance
 import dagger.Subcomponent
 
@@ -29,7 +30,14 @@ import dagger.Subcomponent
  * For more information, see documentation on the parent [SystemUIDisplaySubcomponent].
  */
 @PerDisplaySingleton
-@Subcomponent(modules = [PerDisplaySystemUIModule::class, PerDisplayTvSystemUIModule::class])
+@Subcomponent(
+    modules =
+        [
+            PerDisplaySystemUIModule::class,
+            PerDisplayTvSystemUIModule::class,
+            PerDisplayPodModuleCore::class,
+        ]
+)
 interface TvSysUIDisplaySubcomponent : SystemUIDisplaySubcomponent {
 
     @Subcomponent.Factory

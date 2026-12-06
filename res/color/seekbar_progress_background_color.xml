@@ -15,6 +15,8 @@
   ~ limitations under the License.
   -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_hovered="true"
+        android:color="@color/seekbar_progress_background_focused_color"/>
     <item android:state_focused="true"
         android:color="@color/seekbar_progress_background_focused_color"/>
     <item android:color="@color/seekbar_progress_background_unfocused_color"/>

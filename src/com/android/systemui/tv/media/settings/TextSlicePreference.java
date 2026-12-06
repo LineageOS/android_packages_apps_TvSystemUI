@@ -42,5 +42,7 @@ public class TextSlicePreference extends CustomContentDescriptionPreference {
     public void onBindViewHolder(PreferenceViewHolder holder) {
         super.onBindViewHolder(holder);
         holder.itemView.setFocusable(false);
+        // Consume hover events so that state_hovered is never true.
+        holder.itemView.setOnHoverListener((v, event) -> true);
     }
 }

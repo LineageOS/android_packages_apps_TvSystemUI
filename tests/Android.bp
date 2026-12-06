@@ -36,10 +36,11 @@ android_test {
         "androidx.test.rules",
         "mockito-kotlin-nodeps",
         "mockito-target-extended-minus-junit4",
-        "SystemUI-tests-base",
+        "SystemUI-tests-res",
         "SystemUICustomizationTestUtils",
         "TvSystemUI-core",
         "SystemUI_test_fixtures",
+        "testables",
     ],
 
     libs: [

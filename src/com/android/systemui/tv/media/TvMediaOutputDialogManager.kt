@@ -37,6 +37,7 @@ constructor(
     mediaOutputDialogDelegateFactory: MediaOutputDialogDelegate.Factory,
 ) :
     MediaOutputDialogManager(
+        context,
         dialogTransitionAnimator,
         mediaSwitchingControllerFactory,
         mediaOutputDialogDelegateFactory,
@@ -49,10 +50,10 @@ constructor(
      * output dialog does not control a specific app, but rather the system's media output.
      */
     override fun createAndShow(
+        unusedUserHandle: UserHandle,
         unusedPackageName: String,
-        aboveStatusBar: Boolean,
+        dialogContext: Context?,
         view: View?,
-        unusedUserHandle: UserHandle?,
         token: MediaSession.Token?,
         useSystemColors: Boolean,
     ) {

@@ -18,6 +18,7 @@ package com.android.systemui.tv.media;
 
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.content.res.Resources;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
@@ -30,8 +31,10 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
 import android.view.accessibility.AccessibilityManager;
 import android.widget.ImageButton;
 import android.widget.ImageView;
@@ -72,6 +75,13 @@ public class TvMediaOutputAdapter extends RecyclerView.Adapter<RecyclerView.View
     private String mSavedDeviceId;
 
     private final boolean mIsRtl;
+    private boolean mIsInTouchMode;
+
+    private final ColorStateList mColorStateList;
+    private final ColorStateList mColorStateListHovered;
+
+    private final ViewTreeObserver.OnTouchModeChangeListener mOnTouchModeChangeListener =
+            this::onTouchModeChanged;
 
     TvMediaOutputAdapter(Context context, TvMediaOutputController mediaOutputController,
             PanelCallback callback) {
@@ -84,6 +94,9 @@ public class TvMediaOutputAdapter extends RecyclerView.Adapter<RecyclerView.View
         Resources res = mContext.getResources();
         mIsRtl = res.getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
         mTooltipText = createTooltipText();
+
+        mColorStateList = context.getColorStateList(R.color.control_tint_selector_regular);
+        mColorStateListHovered = context.getColorStateList(R.color.control_tint_selector_hovered);
 
         setHasStableIds(true);
     }
@@ -209,6 +222,31 @@ public class TvMediaOutputAdapter extends RecyclerView.Adapter<RecyclerView.View
         notifyDataSetChanged();
     }
 
+    @Override
+    public void onAttachedToRecyclerView(@NonNull RecyclerView recyclerView) {
+        super.onAttachedToRecyclerView(recyclerView);
+
+        mIsInTouchMode = recyclerView.isInTouchMode();
+        Log.d(TAG, "Touch mode is initially: " + mIsInTouchMode);
+        notifyDataSetChanged();
+
+        recyclerView.getViewTreeObserver().addOnTouchModeChangeListener(mOnTouchModeChangeListener);
+    }
+
+    @Override
+    public void onDetachedFromRecyclerView(@NonNull RecyclerView recyclerView) {
+        super.onDetachedFromRecyclerView(recyclerView);
+        recyclerView
+                .getViewTreeObserver()
+                .removeOnTouchModeChangeListener(mOnTouchModeChangeListener);
+    }
+
+    private void onTouchModeChanged(boolean isInTouchMode) {
+        Log.d(TAG, "Touch mode is now: " + isInTouchMode);
+        mIsInTouchMode = isInTouchMode;
+        notifyDataSetChanged();
+    }
+
     private class DeviceViewHolder extends RecyclerView.ViewHolder {
         final ImageView mIcon;
         final TextView mTitle;
@@ -256,6 +294,7 @@ public class TvMediaOutputAdapter extends RecyclerView.Adapter<RecyclerView.View
 
             mRadioButton.setVisibility(mediaDevice.isConnected() ? View.VISIBLE : View.GONE);
             mRadioButton.setChecked(isCurrentlyConnected(mediaDevice));
+            mRadioButton.setButtonTintList(mColorStateList);
 
             mWidget.setOnFocusChangeListener((view, focused) -> {
                 setSummary(mediaDevice);
@@ -264,13 +303,22 @@ public class TvMediaOutputAdapter extends RecyclerView.Adapter<RecyclerView.View
             });
 
             mWidget.setOnClickListener(v -> transferOutput(mediaDevice));
+            mWidget.setOnHoverListener(
+                    (v, event) -> {
+                        if (event.getAction() == MotionEvent.ACTION_HOVER_ENTER) {
+                            mRadioButton.setButtonTintList(mColorStateListHovered);
+                        } else if (event.getAction() == MotionEvent.ACTION_HOVER_EXIT) {
+                            mRadioButton.setButtonTintList(mColorStateList);
+                        }
+                        return false;
+                    });
 
             String baseUri = TvMediaOutputController.getSettingsBaseUriForDevice(mContext,
                     mMediaDevice);
             boolean hasSettings = baseUri != null && !baseUri.isEmpty();
 
             if (hasSettings) {
-                if (mA11yManager.isEnabled()) {
+                if (mA11yManager.isEnabled() || mIsInTouchMode) {
                     mA11ySettingsButton.setVisibility(View.VISIBLE);
                     mA11ySettingsButton.setContentDescription(
                             mContext.getString(R.string.audio_device_settings_content_description,
@@ -278,6 +326,7 @@ public class TvMediaOutputAdapter extends RecyclerView.Adapter<RecyclerView.View
                     mA11ySettingsButton.setOnClickListener((view) -> {
                         openDeviceSettings(baseUri);
                     });
+                    mWidget.setTooltipConfig(null);
                 } else {
                     ControlWidget.TooltipConfig toolTipConfig = new ControlWidget.TooltipConfig();
                     toolTipConfig.setShouldShowTooltip(true);
@@ -389,6 +438,7 @@ public class TvMediaOutputAdapter extends RecyclerView.Adapter<RecyclerView.View
             mSubtitle.setVisibility(View.GONE);
             mRadioButton.setVisibility(View.GONE);
 
+            mWidget.setOnFocusChangeListener((view, focused) -> mTitle.setSelected(focused));
             mWidget.setOnClickListener(v -> launchBluetoothSettings());
         }
 

@@ -28,7 +28,6 @@ import com.android.systemui.communal.posturing.dagger.NoopPosturingModule
 import com.android.systemui.dagger.ReferenceSystemUIModule
 import com.android.systemui.dagger.SysUISingleton
 import com.android.systemui.display.dagger.SystemUIDisplaySubcomponent
-import com.android.systemui.display.ui.viewmodel.ConnectingDisplayViewModel
 import com.android.systemui.dock.DockManager
 import com.android.systemui.dock.DockManagerImpl
 import com.android.systemui.doze.DozeHost
@@ -51,6 +50,7 @@ import com.android.systemui.privacy.PrivacyItemMonitor
 import com.android.systemui.qs.dagger.QSModule
 import com.android.systemui.qs.tileimpl.QSFactoryImpl
 import com.android.systemui.screenshot.ReferenceScreenshotModule
+import com.android.systemui.selectiontoolbar.dagger.SelectionToolbarModule
 import com.android.systemui.settings.MultiUserUtilsModule
 import com.android.systemui.settings.UserTracker
 import com.android.systemui.shade.ShadeEmptyImplModule
@@ -71,6 +71,7 @@ import com.android.systemui.statusbar.policy.IndividualSensorPrivacyControllerIm
 import com.android.systemui.statusbar.policy.SensorPrivacyController
 import com.android.systemui.statusbar.policy.SensorPrivacyControllerImpl
 import com.android.systemui.statusbar.policy.dagger.SmartRepliesInflationModule
+import com.android.systemui.statusbar.quickactions.av.data.QuickActionsAvDataModule
 import com.android.systemui.tv.hdmi.HdmiModule
 import com.android.systemui.tv.media.TvMediaOutputDialogActivity
 import com.android.systemui.tv.media.TvMediaOutputDialogManager
@@ -81,7 +82,6 @@ import com.android.systemui.tv.sensorprivacy.TvSensorPrivacyModule
 import com.android.systemui.tv.shade.TvNotificationShadeWindowController
 import com.android.systemui.tv.usb.TvUsbDebuggingModule
 import com.android.systemui.tv.volume.dagger.TvVolumeModule
-import com.android.systemui.unfold.SysUIUnfoldStartableModule
 import com.android.systemui.usb.UsbAccessoryUriActivity
 import com.android.systemui.usb.UsbDebuggingActivity
 import com.android.systemui.usb.UsbDebuggingSecondaryUserActivity
@@ -109,7 +109,6 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
             AccessibilityModule::class,
             AccessibilityRepositoryModule::class,
             AospPolicyModule::class,
-            ConnectingDisplayViewModel.StartableModule::class,
             ImeSwitcherMenuModule::class,
             GestureModule::class,
             HdmiModule::class,
@@ -129,11 +128,12 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
             ShadeEmptyImplModule::class,
             SmartRepliesInflationModule::class,
             StatusBarEventsModule::class,
-            SysUIUnfoldStartableModule::class,
             TvNotificationsModule::class,
             TvSensorPrivacyModule::class,
             TvUsbDebuggingModule::class,
             TvVolumeModule::class,
+            QuickActionsAvDataModule::class,
+            SelectionToolbarModule::class,
         ],
     subcomponents = [TvSysUIDisplaySubcomponent::class],
 )

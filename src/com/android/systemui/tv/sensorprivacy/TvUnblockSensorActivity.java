@@ -148,6 +148,15 @@ public class TvUnblockSensorActivity extends TvBottomSheetActivity {
         }
     }
 
+    private boolean isSensorUnblocked() {
+        if (mSensor == ALL_SENSORS) {
+            return !mSensorPrivacyController.isSensorBlocked(Sensors.CAMERA)
+                    && !mSensorPrivacyController.isSensorBlocked(Sensors.MICROPHONE);
+        } else {
+            return !mSensorPrivacyController.isSensorBlocked(mSensor);
+        }
+    }
+
     private void initUI() {
         mTitle = findViewById(com.android.systemui.tv.res.R.id.bottom_sheet_title);
         mContent = findViewById(com.android.systemui.tv.res.R.id.bottom_sheet_body);
@@ -339,6 +348,14 @@ public class TvUnblockSensorActivity extends TvBottomSheetActivity {
     @Override
     public void onResume() {
         super.onResume();
+
+        // Handles a race condition to ensure the activity is finished if the sensors
+        // were unblocked during startup before the listener was registered
+        if (isSensorUnblocked()) {
+            finish();
+            return;
+        }
+
         updateUI();
         mSensorPrivacyController.addCallback(mSensorPrivacyCallback);
     }
